@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Generador de BSN válido</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f2f2f2;
+      text-align: center;
+      padding: 50px;
+    }
+    h1 {
+      color: #333;
+    }
+    button {
+      padding: 10px 20px;
+      font-size: 16px;
+      margin-top: 20px;
+      cursor: pointer;
+    }
+    #resultado {
+      margin-top: 30px;
+      font-size: 24px;
+      color: #0077cc;
+    }
+  </style>
+</head>
+<body>
+  <h1>Generador de BSN válido (Eleven-test)</h1>
+  <button onclick="generarBSN()">Generar BSN</button>
+  <div id="resultado"></div>
+
+  <script>
+    function generarBSN() {
+      let bsn = [];
+      let pesos = [9,8,7,6,5,4,3,2];
+      let suma = 0;
+
+      // Generar los primeros 8 dígitos
+      for (let i = 0; i < 8; i++) {
+        let digito = Math.floor(Math.random() * 10);
+        bsn.push(digito);
+        suma += digito * pesos[i];
+      }
+
+      // Calcular el noveno dígito
+      let residuo = suma % 11;
+
+      if (residuo < 10) {
+        bsn.push(residuo);
+        document.getElementById("resultado").innerText = "BSN válido generado: " + bsn.join('');
+      } else {
+        // Si el residuo es 10, repetir el proceso
+        generarBSN();
+      }
+    }
+  </script>
+</body>
+</html>
